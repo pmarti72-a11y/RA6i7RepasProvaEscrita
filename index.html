@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RA 6 i 7. Repàs prova escrita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B9D;
+            --secondary: #FEC7D7;
+            --accent: #FFD93D;
+            --success: #6BCF7F;
+            --error: #FF5757;
+            --bg-light: #FFF5F7;
+            --bg-card: #FFFFFF;
+            --text: #2D3748;
+            --text-light: #718096;
+            --shadow: 0 10px 30px rgba(255, 107, 157, 0.15);
+        }
+
+        .dark {
+            --primary: #E91E63;
+            --secondary: #880E4F;
+            --accent: #FFB300;
+            --success: #4CAF50;
+            --error: #F44336;
+            --bg-light: #1a1a2e;
+            --bg-card: #16213e;
+            --text: #eef5ff;
+            --text-light: #a8b2d1;
+            --shadow: 0 10px 30px rgba(233, 30, 99, 0.2);
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--bg-light) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            color: var(--text);
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-bottom: 2rem;
+            background: var(--bg-card);
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.3;
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border: none;
+            background: var(--bg-card);
+            color: var(--text);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            font-size: 1rem;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.25);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.2);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.8rem;
+            background: var(--bg-light);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .option input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 1rem;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .option label {
+            cursor: pointer;
+            font-size: 1rem;
+            flex: 1;
+        }
+
+        .option.correct {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .option.incorrect {
+            background: var(--error);
+            color: white;
+            border-color: var(--error);
+        }
+
+        .btn {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            margin: 0.5rem;
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+        }
+
+        .btn-check:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.3);
+        }
+
+        .btn-final {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            display: block;
+            margin: 2rem auto;
+        }
+
+        .btn-final:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 15px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .feedback.success {
+            background: var(--success);
+            color: white;
+        }
+
+        .feedback.error {
+            background: var(--error);
+            color: white;
+        }
+
+        .final-score {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .final-score.show {
+            display: block;
+            animation: bounceIn 0.6s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .score-number {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1rem 0;
+        }
+
+        .fill-blank-container {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .fill-sentence {
+            font-size: 1.2rem;
+            line-height: 2;
+            margin-bottom: 1rem;
+        }
+
+        .fill-input {
+            font-family: 'Quicksand', sans-serif;
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            font-size: 1rem;
+            min-width: 150px;
+            background: var(--bg-light);
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        .fill-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(255, 217, 61, 0.3);
+        }
+
+        .fill-input.correct {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .fill-input.incorrect {
+            background: var(--error);
+            color: white;
+            border-color: var(--error);
+        }
+
+        .fill-input:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .option input[type="checkbox"]:disabled {
+            cursor: not-allowed;
+        }
+
+        .option:has(input:disabled) {
+            cursor: not-allowed;
+        }
+
+        .option:has(input:disabled):hover {
+            transform: none;
+        }
+
+        .tf-question {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .tf-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-tf {
+            flex: 1;
+            min-width: 150px;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .btn-true {
+            background: linear-gradient(135deg, var(--success) 0%, #4CAF50 100%);
+            color: white;
+        }
+
+        .btn-false {
+            background: linear-gradient(135deg, var(--error) 0%, #F44336 100%);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .question-card {
+                padding: 1.5rem;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+
+            .option {
+                padding: 0.8rem 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .tab-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .tf-buttons {
+                flex-direction: column;
+            }
+
+            .btn-tf {
+                min-width: 100%;
+            }
+        }
+
+        .progress-bar {
+            background: var(--bg-light);
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .student-info {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .student-info h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .name-input {
+            font-family: 'Quicksand', sans-serif;
+            width: 100%;
+            max-width: 500px;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            border: 2px solid var(--primary);
+            border-radius: 15px;
+            background: var(--bg-light);
+            color: var(--text);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(255, 217, 61, 0.3);
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #F093FB 0%, #F5576C 100%);
+            color: white;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            display: inline-block;
+            margin: 1rem auto;
+        }
+
+        .btn-download:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.4);
+        }
+
+        .btn-download:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-box {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-box h4 {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .stat-box .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RA 6 i 7. Repàs prova escrita</h1>
+            <p class="subtitle">Afectivitat i Intel·ligència Emocional</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('test')">📝 Test</button>
+            <button class="tab-btn" onclick="showTab('fillblanks')">✍️ Omplir Espais</button>
+            <button class="tab-btn" onclick="showTab('truefalse')">✓✗ Vertader/Fals</button>
+        </div>
+
+        <!-- TEST SECTION -->
+        <div id="test" class="tab-content active">
+            <div class="progress-bar">
+                <div class="progress-fill" id="testProgress"></div>
+            </div>
+
+            <!-- Pregunta 1 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 1</span>
+                <p class="question-text">Quins són moments privilegiats per a la interacció afectiva i l'establiment de vincles de confiança?</p>
+                <div class="option">
+                    <input type="checkbox" id="q1a" name="q1" value="a">
+                    <label for="q1a">Alimentació, el canvi de bolquers i la migdiada</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q1b" name="q1" value="b">
+                    <label for="q1b">Només les activitats lúdiques</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q1c" name="q1" value="c">
+                    <label for="q1c">Les assemblees</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q1d" name="q1" value="d">
+                    <label for="q1d">Les sortides escolars</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(1, ['a'], 'Les rutines diàries com alimentació, el canvi de bolquers o la migdiada són moments privilegiats per a la interacció afectiva.')">Comprovar</button>
+                <div class="feedback" id="feedback1"></div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 2</span>
+                <p class="question-text">Què permet el joc simbòlic a l'infant?</p>
+                <div class="option">
+                    <input type="checkbox" id="q2a" name="q2" value="a">
+                    <label for="q2a">Expressar i assajar emocions, rols i relacions socials</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q2b" name="q2" value="b">
+                    <label for="q2b">Només desenvolupar habilitats motrius</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q2c" name="q2" value="c">
+                    <label for="q2c">Aprendre matemàtiques</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q2d" name="q2" value="d">
+                    <label for="q2d">Dormir millor</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(2, ['a'], 'Amb el joc simbòlic l\'infant expressa i assaja emocions, rols i relacions socials en un entorn segur.')">Comprovar</button>
+                <div class="feedback" id="feedback2"></div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 3</span>
+                <p class="question-text">Quant temps aproximadament haurien de durar les activitats específiques d'afectivitat?</p>
+                <div class="option">
+                    <input type="checkbox" id="q3a" name="q3" value="a">
+                    <label for="q3a">5-10 minuts</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q3b" name="q3" value="b">
+                    <label for="q3b">15-20 minuts</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q3c" name="q3" value="c">
+                    <label for="q3c">30-45 minuts</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q3d" name="q3" value="d">
+                    <label for="q3d">Més d'una hora</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(3, ['b'], 'Les activitats específiques haurien de durar entre 15 i 20 minuts.')">Comprovar</button>
+                <div class="feedback" id="feedback3"></div>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 4</span>
+                <p class="question-text">Què caracteritza les activitats espontànies?</p>
+                <div class="option">
+                    <input type="checkbox" id="q4a" name="q4" value="a">
+                    <label for="q4a">Sorgeixen a partir de les circumstàncies personals d'un infant o del grup</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q4b" name="q4" value="b">
+                    <label for="q4b">Estan sempre planificades amb antelació</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q4c" name="q4" value="c">
+                    <label for="q4c">Només es fan els dilluns</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q4d" name="q4" value="d">
+                    <label for="q4d">Són iguals per a tots els infants</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(4, ['a'], 'Les activitats espontànies sorgeixen a partir de les circumstàncies personals d\'un infant o del grup.')">Comprovar</button>
+                <div class="feedback" id="feedback4"></div>
+            </div>
+
+            <!-- Pregunta 5 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 5</span>
+                <p class="question-text">Què hem d'observar per detectar canvis emocionals en els infants?</p>
+                <div class="option">
+                    <input type="checkbox" id="q5a" name="q5" value="a">
+                    <label for="q5a">Tristesa excessiva</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q5b" name="q5" value="b">
+                    <label for="q5b">Aïllament i regressions</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q5c" name="q5" value="c">
+                    <label for="q5c">Agressivitat</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q5d" name="q5" value="d">
+                    <label for="q5d">Només la seva alimentació</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(5, ['a', 'b', 'c'], 'Hem d\'estar atents a canvis com tristesa excessiva, aïllament, regressions o agressivitat.')">Comprovar</button>
+                <div class="feedback" id="feedback5"></div>
+            </div>
+
+            <!-- Pregunta 6 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 6</span>
+                <p class="question-text">Per què és important la comunicació amb la família en la detecció de canvis emocionals?</p>
+                <div class="option">
+                    <input type="checkbox" id="q6a" name="q6" value="a">
+                    <label for="q6a">Per identificar causes i intervenir adequadament</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q6b" name="q6" value="b">
+                    <label for="q6b">Per saber què mengen a casa</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q6c" name="q6" value="c">
+                    <label for="q6c">No és important</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q6d" name="q6" value="d">
+                    <label for="q6d">Només per posar notes</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(6, ['a'], 'La comunicació amb la família és clau per identificar causes (naixement d\'un germà, dol, etc.) i intervenir de manera adequada.')">Comprovar</button>
+                <div class="feedback" id="feedback6"></div>
+            </div>
+
+            <!-- Pregunta 7 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 7</span>
+                <p class="question-text">Què és la intel·ligència emocional?</p>
+                <div class="option">
+                    <input type="checkbox" id="q7a" name="q7" value="a">
+                    <label for="q7a">La capacitat de tenir un bon coneixement de les pròpies emocions i les dels altres</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q7b" name="q7" value="b">
+                    <label for="q7b">Saber gestionar les emocions positivament</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q7c" name="q7" value="c">
+                    <label for="q7c">Només fer càlculs mentals</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q7d" name="q7" value="d">
+                    <label for="q7d">Llegir ràpidament</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(7, ['a', 'b'], 'La intel·ligència emocional és la capacitat que ens permet tenir un bon coneixement de les pròpies emocions i les dels altres, i saber gestionar-les positivament.')">Comprovar</button>
+                <div class="feedback" id="feedback7"></div>
+            </div>
+
+            <!-- Pregunta 8 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 8</span>
+                <p class="question-text">Quins elements formen part de la intel·ligència emocional intrapersonal?</p>
+                <div class="option">
+                    <input type="checkbox" id="q8a" name="q8" value="a">
+                    <label for="q8a">Autoconeixement</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q8b" name="q8" value="b">
+                    <label for="q8b">Gestió d'emocions</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q8c" name="q8" value="c">
+                    <label for="q8c">Treball en equip</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q8d" name="q8" value="d">
+                    <label for="q8d">Autoconcepte i autoestima</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(8, ['a', 'b', 'd'], 'La intel·ligència emocional intrapersonal inclou autoconeixement, gestió d\'emocions, autoconcepte i autoestima.')">Comprovar</button>
+                <div class="feedback" id="feedback8"></div>
+            </div>
+
+            <!-- Pregunta 9 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 9</span>
+                <p class="question-text">Quins elements formen part de la intel·ligència emocional interpersonal?</p>
+                <div class="option">
+                    <input type="checkbox" id="q9a" name="q9" value="a">
+                    <label for="q9a">Assertivitat</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q9b" name="q9" value="b">
+                    <label for="q9b">Escolta activa</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q9c" name="q9" value="c">
+                    <label for="q9c">Autoconcepte</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q9d" name="q9" value="d">
+                    <label for="q9d">Resolució de conflictes</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(9, ['a', 'b', 'd'], 'La intel·ligència emocional interpersonal inclou assertivitat, escolta activa, resolució de conflictes i treball en equip.')">Comprovar</button>
+                <div class="feedback" id="feedback9"></div>
+            </div>
+
+            <!-- Pregunta 10 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 10</span>
+                <p class="question-text">Quins són els tres components de les emocions?</p>
+                <div class="option">
+                    <input type="checkbox" id="q10a" name="q10" value="a">
+                    <label for="q10a">Component neurofisiològic</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q10b" name="q10" value="b">
+                    <label for="q10b">Component conductual</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q10c" name="q10" value="c">
+                    <label for="q10c">Component cognitiu</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q10d" name="q10" value="d">
+                    <label for="q10d">Component musical</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(10, ['a', 'b', 'c'], 'Els tres components de les emocions són: neurofisiològic, conductual i cognitiu.')">Comprovar</button>
+                <div class="feedback" id="feedback10"></div>
+            </div>
+
+            <!-- Pregunta 11 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 11</span>
+                <p class="question-text">Què són els canvis físics que notem en el nostre cos o organisme?</p>
+                <div class="option">
+                    <input type="checkbox" id="q11a" name="q11" value="a">
+                    <label for="q11a">Component neurofisiològic</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q11b" name="q11" value="b">
+                    <label for="q11b">Component conductual</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q11c" name="q11" value="c">
+                    <label for="q11c">Component cognitiu</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q11d" name="q11" value="d">
+                    <label for="q11d">Component emocional</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(11, ['a'], 'El component neurofisiològic són els canvis físics que notem en el nostre cos o organisme (taquicàrdia, estómac, tremolors, mal de cap, etc.).')">Comprovar</button>
+                <div class="feedback" id="feedback11"></div>
+            </div>
+
+            <!-- Pregunta 12 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 12</span>
+                <p class="question-text">Què inclou el component conductual de les emocions?</p>
+                <div class="option">
+                    <input type="checkbox" id="q12a" name="q12" value="a">
+                    <label for="q12a">El comportament observat, tant verbal com no verbal</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q12b" name="q12" value="b">
+                    <label for="q12b">Expressions facials, to de veu, moviments</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q12c" name="q12" value="c">
+                    <label for="q12c">Només pensaments</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q12d" name="q12" value="d">
+                    <label for="q12d">Només els batecs del cor</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(12, ['a', 'b'], 'El component conductual és el comportament observat, tant verbal (vocabulari utilitzat) com no verbal (expressions facials, to de veu, moviments...).')">Comprovar</button>
+                <div class="feedback" id="feedback12"></div>
+            </div>
+
+            <!-- Pregunta 13 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 13</span>
+                <p class="question-text">Què permet la consciència emocional?</p>
+                <div class="option">
+                    <input type="checkbox" id="q13a" name="q13" value="a">
+                    <label for="q13a">Conèixer el que se sent i identificar les emocions dels altres</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q13b" name="q13" value="b">
+                    <label for="q13b">Desenvolupar vocabulari emocional</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q13c" name="q13" value="c">
+                    <label for="q13c">Només calcular</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q13d" name="q13" value="d">
+                    <label for="q13d">Només dibuixar</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(13, ['a', 'b'], 'La consciència emocional permet conèixer el que se sent, identificar les emocions dels altres i desenvolupar vocabulari emocional.')">Comprovar</button>
+                <div class="feedback" id="feedback13"></div>
+            </div>
+
+            <!-- Pregunta 14 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 14</span>
+                <p class="question-text">Què permet la regulació emocional?</p>
+                <div class="option">
+                    <input type="checkbox" id="q14a" name="q14" value="a">
+                    <label for="q14a">Respondre adequadament a situacions emotives intenses</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q14b" name="q14" value="b">
+                    <label for="q14b">Eliminar totes les emocions</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q14c" name="q14" value="c">
+                    <label for="q14c">Només jugar</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q14d" name="q14" value="d">
+                    <label for="q14d">Només dormir</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(14, ['a'], 'La regulació emocional permet respondre de manera adequada a situacions emotives intenses (frustració, por, eufòria...).')">Comprovar</button>
+                <div class="feedback" id="feedback14"></div>
+            </div>
+
+            <!-- Pregunta 15 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 15</span>
+                <p class="question-text">Quines tècniques d'observació es poden utilitzar per avaluar l'afectivitat?</p>
+                <div class="option">
+                    <input type="checkbox" id="q15a" name="q15" value="a">
+                    <label for="q15a">Diari de classe</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q15b" name="q15" value="b">
+                    <label for="q15b">Llistes de control</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q15c" name="q15" value="c">
+                    <label for="q15c">Escales d'estimació</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q15d" name="q15" value="d">
+                    <label for="q15d">Només exàmens escrits</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(15, ['a', 'b', 'c'], 'Les tècniques d\'observació són: diari de classe, llistes de control i escales d\'estimació.')">Comprovar</button>
+                <div class="feedback" id="feedback15"></div>
+            </div>
+
+            <!-- Pregunta 16 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 16</span>
+                <p class="question-text">Què és el diari de classe?</p>
+                <div class="option">
+                    <input type="checkbox" id="q16a" name="q16" value="a">
+                    <label for="q16a">Un registre obert i subjectiu de la jornada</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q16b" name="q16" value="b">
+                    <label for="q16b">Una llista de notes numèriques</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q16c" name="q16" value="c">
+                    <label for="q16c">Un examen</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q16d" name="q16" value="d">
+                    <label for="q16d">Un horari</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(16, ['a'], 'El diari de classe és un registre obert i subjectiu de la jornada.')">Comprovar</button>
+                <div class="feedback" id="feedback16"></div>
+            </div>
+
+            <!-- Pregunta 17 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 17</span>
+                <p class="question-text">Quines són les fases del procés d'avaluació?</p>
+                <div class="option">
+                    <input type="checkbox" id="q17a" name="q17" value="a">
+                    <label for="q17a">Delimitar, recollir, analitzar i comunicar</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q17b" name="q17" value="b">
+                    <label for="q17b">Només observar</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q17c" name="q17" value="c">
+                    <label for="q17c">Només escriure</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q17d" name="q17" value="d">
+                    <label for="q17d">Només parlar amb les famílies</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(17, ['a'], 'Les fases del procés d\'avaluació són: delimitar, recollir, analitzar i comunicar.')">Comprovar</button>
+                <div class="feedback" id="feedback17"></div>
+            </div>
+
+            <!-- Pregunta 18 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 18</span>
+                <p class="question-text">Quins tipus d'entrevistes es poden fer amb les famílies?</p>
+                <div class="option">
+                    <input type="checkbox" id="q18a" name="q18" value="a">
+                    <label for="q18a">Entrevistes programades (inicial, de seguiment i final)</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q18b" name="q18" value="b">
+                    <label for="q18b">Entrevistes extraordinàries</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q18c" name="q18" value="c">
+                    <label for="q18c">Només telefòniques</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q18d" name="q18" value="d">
+                    <label for="q18d">No cal fer entrevistes</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(18, ['a', 'b'], 'Es poden fer entrevistes programades (inicial, de seguiment i final) i entrevistes extraordinàries.')">Comprovar</button>
+                <div class="feedback" id="feedback18"></div>
+            </div>
+
+            <!-- Pregunta 19 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 19</span>
+                <p class="question-text">Què permet l'autonomia emocional?</p>
+                <div class="option">
+                    <input type="checkbox" id="q19a" name="q19" value="a">
+                    <label for="q19a">Tenir confiança en un mateix</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q19b" name="q19" value="b">
+                    <label for="q19b">Valoració positiva de les pròpies capacitats i limitacions</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q19c" name="q19" value="c">
+                    <label for="q19c">Només treballar sol</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q19d" name="q19" value="d">
+                    <label for="q19d">Evitar els altres</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(19, ['a', 'b'], 'L\'autonomia emocional permet tenir confiança en un mateix i valoració positiva de les pròpies capacitats i limitacions.')">Comprovar</button>
+                <div class="feedback" id="feedback19"></div>
+            </div>
+
+            <!-- Pregunta 20 -->
+            <div class="question-card">
+                <span class="question-number">Pregunta 20</span>
+                <p class="question-text">En quin moment es poden realitzar les activitats específiques d'afectivitat?</p>
+                <div class="option">
+                    <input type="checkbox" id="q20a" name="q20" value="a">
+                    <label for="q20a">Qualsevol moment és òptim</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q20b" name="q20" value="b">
+                    <label for="q20b">Només al matí</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q20c" name="q20" value="c">
+                    <label for="q20c">Només a la tarda</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="q20d" name="q20" value="d">
+                    <label for="q20d">Només els divendres</label>
+                </div>
+                <button class="btn btn-check" onclick="checkAnswer(20, ['a'], 'Qualsevol moment és òptim per realitzar activitats específiques d\'afectivitat, sempre amb flexibilitat.')">Comprovar</button>
+                <div class="feedback" id="feedback20"></div>
+            </div>
+
+            <button class="btn btn-final" onclick="showFinalScore()">🎯 Veure Resultats Finals</button>
+            <div class="final-score" id="finalScore"></div>
+        </div>
+
+        <!-- FILL BLANKS SECTION -->
+        <div id="fillblanks" class="tab-content">
+            <div class="fill-blank-container">
+                <span class="question-number">Frase 1</span>
+                <p class="fill-sentence">
+                    Les rutines diàries com <input type="text" class="fill-input" id="fill1" data-answer="alimentacio|alimentació"> ,
+                    el canvi de <input type="text" class="fill-input" id="fill2" data-answer="bolquers"> i la
+                    <input type="text" class="fill-input" id="fill3" data-answer="migdiada"> són moments privilegiats per a la interacció afectiva.
+                </p>
+                <button class="btn btn-check" onclick="checkFillBlanks(1, 3)">Comprovar</button>
+                <div class="feedback" id="fillFeedback1"></div>
+            </div>
+
+            <div class="fill-blank-container">
+                <span class="question-number">Frase 2</span>
+                <p class="fill-sentence">
+                    Amb el joc <input type="text" class="fill-input" id="fill4" data-answer="simbolic|simbòlic"> l'infant expressa i assaja
+                    <input type="text" class="fill-input" id="fill5" data-answer="emocions"> , rols i relacions socials.
+                </p>
+                <button class="btn btn-check" onclick="checkFillBlanks(2, 2)">Comprovar</button>
+                <div class="feedback" id="fillFeedback2"></div>
+            </div>
+
+            <div class="fill-blank-container">
+                <span class="question-number">Frase 3</span>
+                <p class="fill-sentence">
+                    La intel·ligència emocional és la capacitat que ens permet tenir un bon
+                    <input type="text" class="fill-input" id="fill6" data-answer="coneixement"> de les pròpies emocions
+                    i les dels <input type="text" class="fill-input" id="fill7" data-answer="altres"> .
+                </p>
+                <button class="btn btn-check" onclick="checkFillBlanks(3, 2)">Comprovar</button>
+                <div class="feedback" id="fillFeedback3"></div>
+            </div>
+
+            <div class="fill-blank-container">
+                <span class="question-number">Frase 4</span>
+                <p class="fill-sentence">
+                    Els tres components de les emocions són el component <input type="text" class="fill-input" id="fill8" data-answer="neurofisiologic|neurofisiològic"> ,
+                    el component <input type="text" class="fill-input" id="fill9" data-answer="conductual"> i el component
+                    <input type="text" class="fill-input" id="fill10" data-answer="cognitiu"> .
+                </p>
+                <button class="btn btn-check" onclick="checkFillBlanks(4, 3)">Comprovar</button>
+                <div class="feedback" id="fillFeedback4"></div>
+            </div>
+
+            <div class="fill-blank-container">
+                <span class="question-number">Frase 5</span>
+                <p class="fill-sentence">
+                    La consciència emocional permet conèixer el que se sent i identificar les emocions dels altres,
+                    desenvolupant el <input type="text" class="fill-input" id="fill11" data-answer="vocabulari"> emocional.
+                </p>
+                <button class="btn btn-check" onclick="checkFillBlanks(5, 1)">Comprovar</button>
+                <div class="feedback" id="fillFeedback5"></div>
+            </div>
+
+            <div class="fill-blank-container">
+                <span class="question-number">Frase 6</span>
+                <p class="fill-sentence">
+                    Les tècniques d'observació inclouen el diari de classe, les llistes de
+                    <input type="text" class="fill-input" id="fill12" data-answer="control"> i les escales d'
+                    <input type="text" class="fill-input" id="fill13" data-answer="estimacio|estimació"> .
+                </p>
+                <button class="btn btn-check" onclick="checkFillBlanks(6, 2)">Comprovar</button>
+                <div class="feedback" id="fillFeedback6"></div>
+            </div>
+
+            <div class="fill-blank-container">
+                <span class="question-number">Frase 7</span>
+                <p class="fill-sentence">
+                    El procés d'avaluació consta de quatre fases: <input type="text" class="fill-input" id="fill14" data-answer="delimitar"> ,
+                    recollir, <input type="text" class="fill-input" id="fill15" data-answer="analitzar"> i comunicar.
+                </p>
+                <button class="btn btn-check" onclick="checkFillBlanks(7, 2)">Comprovar</button>
+                <div class="feedback" id="fillFeedback7"></div>
+            </div>
+
+            <div class="fill-blank-container">
+                <span class="question-number">Frase 8</span>
+                <p class="fill-sentence">
+                    La comunicació amb la família és clau per identificar causes i
+                    <input type="text" class="fill-input" id="fill16" data-answer="intervenir"> de manera adequada.
+                </p>
+                <button class="btn btn-check" onclick="checkFillBlanks(8, 1)">Comprovar</button>
+                <div class="feedback" id="fillFeedback8"></div>
+            </div>
+
+            <div class="fill-blank-container">
+                <span class="question-number">Frase 9</span>
+                <p class="fill-sentence">
+                    La intel·ligència emocional intrapersonal inclou l'<input type="text" class="fill-input" id="fill17" data-answer="autoconeixement"> ,
+                    la gestió d'emocions, l'autoconcepte i l'<input type="text" class="fill-input" id="fill18" data-answer="autoestima"> .
+                </p>
+                <button class="btn btn-check" onclick="checkFillBlanks(9, 2)">Comprovar</button>
+                <div class="feedback" id="fillFeedback9"></div>
+            </div>
+
+            <div class="fill-blank-container">
+                <span class="question-number">Frase 10</span>
+                <p class="fill-sentence">
+                    La regulació emocional permet respondre de manera adequada a situacions emotives
+                    <input type="text" class="fill-input" id="fill19" data-answer="intenses"> com la frustració o la por.
+                </p>
+                <button class="btn btn-check" onclick="checkFillBlanks(10, 1)">Comprovar</button>
+                <div class="feedback" id="fillFeedback10"></div>
+            </div>
+        </div>
+
+        <!-- TRUE/FALSE SECTION -->
+        <div id="truefalse" class="tab-content">
+            <!-- Pregunta V/F 1 -->
+            <div class="tf-question">
+                <span class="question-number">V/F 1</span>
+                <p class="question-text">Les activitats específiques d'afectivitat han de durar sempre més d'una hora.</p>
+                <div class="tf-buttons">
+                    <button class="btn btn-tf btn-true" onclick="checkTrueFalse(1, false, 'Les activitats específiques d\'afectivitat haurien de durar entre 15 i 20 minuts, no més d\'una hora.')">Vertader</button>
+                    <button class="btn btn-tf btn-false" onclick="checkTrueFalse(1, false, 'Les activitats específiques d\'afectivitat haurien de durar entre 15 i 20 minuts, no més d\'una hora.')">Fals</button>
+                </div>
+                <div class="feedback" id="tfFeedback1"></div>
+            </div>
+
+            <!-- Pregunta V/F 2 -->
+            <div class="tf-question">
+                <span class="question-number">V/F 2</span>
+                <p class="question-text">El joc simbòlic permet a l'infant expressar i assajar emocions en un entorn segur.</p>
+                <div class="tf-buttons">
+                    <button class="btn btn-tf btn-true" onclick="checkTrueFalse(2, true, 'Amb el joc simbòlic l\'infant expressa i assaja emocions, rols i relacions socials en un entorn segur.')">Vertader</button>
+                    <button class="btn btn-tf btn-false" onclick="checkTrueFalse(2, true, 'Amb el joc simbòlic l\'infant expressa i assaja emocions, rols i relacions socials en un entorn segur.')">Fals</button>
+                </div>
+                <div class="feedback" id="tfFeedback2"></div>
+            </div>
+
+            <!-- Pregunta V/F 3 -->
+            <div class="tf-question">
+                <span class="question-number">V/F 3</span>
+                <p class="question-text">Les activitats espontànies sempre estan planificades amb antelació.</p>
+                <div class="tf-buttons">
+                    <button class="btn btn-tf btn-true" onclick="checkTrueFalse(3, false, 'Les activitats espontànies NO estan planificades amb antelació, sinó que sorgeixen a partir de les circumstàncies personals d\'un infant o del grup.')">Vertader</button>
+                    <button class="btn btn-tf btn-false" onclick="checkTrueFalse(3, false, 'Les activitats espontànies NO estan planificades amb antelació, sinó que sorgeixen a partir de les circumstàncies personals d\'un infant o del grup.')">Fals</button>
+                </div>
+                <div class="feedback" id="tfFeedback3"></div>
+            </div>
+
+            <!-- Pregunta V/F 4 -->
+            <div class="tf-question">
+                <span class="question-number">V/F 4</span>
+                <p class="question-text">La comunicació amb la família NO és important per detectar canvis emocionals.</p>
+                <div class="tf-buttons">
+                    <button class="btn btn-tf btn-true" onclick="checkTrueFalse(4, false, 'La comunicació amb la família és MOLT important i clau per identificar causes (naixement d\'un germà, dol, etc.) i intervenir de manera adequada.')">Vertader</button>
+                    <button class="btn btn-tf btn-false" onclick="checkTrueFalse(4, false, 'La comunicació amb la família és MOLT important i clau per identificar causes (naixement d\'un germà, dol, etc.) i intervenir de manera adequada.')">Fals</button>
+                </div>
+                <div class="feedback" id="tfFeedback4"></div>
+            </div>
+
+            <!-- Pregunta V/F 5 -->
+            <div class="tf-question">
+                <span class="question-number">V/F 5</span>
+                <p class="question-text">La intel·ligència emocional intrapersonal inclou l'assertivitat i el treball en equip.</p>
+                <div class="tf-buttons">
+                    <button class="btn btn-tf btn-true" onclick="checkTrueFalse(5, false, 'L\'assertivitat i el treball en equip formen part de la intel·ligència emocional INTERPERSONAL, no intrapersonal. La intrapersonal inclou autoconeixement, gestió d\'emocions, autoconcepte i autoestima.')">Vertader</button>
+                    <button class="btn btn-tf btn-false" onclick="checkTrueFalse(5, false, 'L\'assertivitat i el treball en equip formen part de la intel·ligència emocional INTERPERSONAL, no intrapersonal. La intrapersonal inclou autoconeixement, gestió d\'emocions, autoconcepte i autoestima.')">Fals</button>
+                </div>
+                <div class="feedback" id="tfFeedback5"></div>
+            </div>
+
+            <!-- Pregunta V/F 6 -->
+            <div class="tf-question">
+                <span class="question-number">V/F 6</span>
+                <p class="question-text">Els tres components de les emocions són: neurofisiològic, conductual i cognitiu.</p>
+                <div class="tf-buttons">
+                    <button class="btn btn-tf btn-true" onclick="checkTrueFalse(6, true, 'Correcte! Els tres components de les emocions són: neurofisiològic (canvis físics), conductual (comportament observat) i cognitiu (pensaments i sensacions).')">Vertader</button>
+                    <button class="btn btn-tf btn-false" onclick="checkTrueFalse(6, true, 'Correcte! Els tres components de les emocions són: neurofisiològic (canvis físics), conductual (comportament observat) i cognitiu (pensaments i sensacions).')">Fals</button>
+                </div>
+                <div class="feedback" id="tfFeedback6"></div>
+            </div>
+
+            <!-- Pregunta V/F 7 -->
+            <div class="tf-question">
+                <span class="question-number">V/F 7</span>
+                <p class="question-text">El component neurofisiològic inclou expressions facials i moviments.</p>
+                <div class="tf-buttons">
+                    <button class="btn btn-tf btn-true" onclick="checkTrueFalse(7, false, 'Les expressions facials i moviments formen part del component CONDUCTUAL, no neurofisiològic. El component neurofisiològic són els canvis físics que notem en el cos (taquicàrdia, tremolors, etc.).')">Vertader</button>
+                    <button class="btn btn-tf btn-false" onclick="checkTrueFalse(7, false, 'Les expressions facials i moviments formen part del component CONDUCTUAL, no neurofisiològic. El component neurofisiològic són els canvis físics que notem en el cos (taquicàrdia, tremolors, etc.).')">Fals</button>
+                </div>
+                <div class="feedback" id="tfFeedback7"></div>
+            </div>
+
+            <!-- Pregunta V/F 8 -->
+            <div class="tf-question">
+                <span class="question-number">V/F 8</span>
+                <p class="question-text">El diari de classe és un registre obert i subjectiu de la jornada.</p>
+                <div class="tf-buttons">
+                    <button class="btn btn-tf btn-true" onclick="checkTrueFalse(8, true, 'Correcte! El diari de classe és un registre obert i subjectiu de la jornada, utilitzat com a tècnica d\'observació.')">Vertader</button>
+                    <button class="btn btn-tf btn-false" onclick="checkTrueFalse(8, true, 'Correcte! El diari de classe és un registre obert i subjectiu de la jornada, utilitzat com a tècnica d\'observació.')">Fals</button>
+                </div>
+                <div class="feedback" id="tfFeedback8"></div>
+            </div>
+
+            <!-- Pregunta V/F 9 -->
+            <div class="tf-question">
+                <span class="question-number">V/F 9</span>
+                <p class="question-text">Les escales d'estimació mesuren el grau i freqüència de conductes.</p>
+                <div class="tf-buttons">
+                    <button class="btn btn-tf btn-true" onclick="checkTrueFalse(9, true, 'Correcte! Les escales d\'estimació mesuren el grau i freqüència de conductes, a diferència de les llistes de control que només detecten presència o absència.')">Vertader</button>
+                    <button class="btn btn-tf btn-false" onclick="checkTrueFalse(9, true, 'Correcte! Les escales d\'estimació mesuren el grau i freqüència de conductes, a diferència de les llistes de control que només detecten presència o absència.')">Fals</button>
+                </div>
+                <div class="feedback" id="tfFeedback9"></div>
+            </div>
+
+            <!-- Pregunta V/F 10 -->
+            <div class="tf-question">
+                <span class="question-number">V/F 10</span>
+                <p class="question-text">Les entrevistes extraordinàries amb les famílies només es fan a final de curs.</p>
+                <div class="tf-buttons">
+                    <button class="btn btn-tf btn-true" onclick="checkTrueFalse(10, false, 'Les entrevistes extraordinàries es poden fer en qualsevol moment davant canvis o senyals d\'alarma, no només a final de curs.')">Vertader</button>
+                    <button class="btn btn-tf btn-false" onclick="checkTrueFalse(10, false, 'Les entrevistes extraordinàries es poden fer en qualsevol moment davant canvis o senyals d\'alarma, no només a final de curs.')">Fals</button>
+                </div>
+                <div class="feedback" id="tfFeedback10"></div>
+            </div>
+
+            <!-- Pregunta V/F 11 -->
+            <div class="tf-question">
+                <span class="question-number">V/F 11</span>
+                <p class="question-text">La regulació emocional permet eliminar completament totes les emocions negatives.</p>
+                <div class="tf-buttons">
+                    <button class="btn btn-tf btn-true" onclick="checkTrueFalse(11, false, 'La regulació emocional NO elimina les emocions, sinó que permet respondre de manera adequada a situacions emotives intenses (frustració, por, eufòria...).')">Vertader</button>
+                    <button class="btn btn-tf btn-false" onclick="checkTrueFalse(11, false, 'La regulació emocional NO elimina les emocions, sinó que permet respondre de manera adequada a situacions emotives intenses (frustració, por, eufòria...).')">Fals</button>
+                </div>
+                <div class="feedback" id="tfFeedback11"></div>
+            </div>
+
+            <!-- Pregunta V/F 12 -->
+            <div class="tf-question">
+                <span class="question-number">V/F 12</span>
+                <p class="question-text">L'autonomia emocional permet tenir confiança en un mateix.</p>
+                <div class="tf-buttons">
+                    <button class="btn btn-tf btn-true" onclick="checkTrueFalse(12, true, 'Correcte! L\'autonomia emocional permet tenir confiança en un mateix i una valoració positiva de les pròpies capacitats i limitacions.')">Vertader</button>
+                    <button class="btn btn-tf btn-false" onclick="checkTrueFalse(12, true, 'Correcte! L\'autonomia emocional permet tenir confiança en un mateix i una valoració positiva de les pròpies capacitats i limitacions.')">Fals</button>
+                </div>
+                <div class="feedback" id="tfFeedback12"></div>
+            </div>
+
+            <!-- Pregunta V/F 13 -->
+            <div class="tf-question">
+                <span class="question-number">V/F 13</span>
+                <p class="question-text">Qualsevol moment és òptim per realitzar activitats específiques d'afectivitat.</p>
+                <div class="tf-buttons">
+                    <button class="btn btn-tf btn-true" onclick="checkTrueFalse(13, true, 'Correcte! Cal tenir flexibilitat, i qualsevol moment és òptim per realitzar activitats específiques d\'afectivitat.')">Vertader</button>
+                    <button class="btn btn-tf btn-false" onclick="checkTrueFalse(13, true, 'Correcte! Cal tenir flexibilitat, i qualsevol moment és òptim per realitzar activitats específiques d\'afectivitat.')">Fals</button>
+                </div>
+                <div class="feedback" id="tfFeedback13"></div>
+            </div>
+
+            <!-- Pregunta V/F 14 -->
+            <div class="tf-question">
+                <span class="question-number">V/F 14</span>
+                <p class="question-text">La consciència emocional permet desenvolupar el vocabulari emocional.</p>
+                <div class="tf-buttons">
+                    <button class="btn btn-tf btn-true" onclick="checkTrueFalse(14, true, 'Correcte! La consciència emocional permet conèixer el que se sent, identificar les emocions dels altres i desenvolupar vocabulari emocional.')">Vertader</button>
+                    <button class="btn btn-tf btn-false" onclick="checkTrueFalse(14, true, 'Correcte! La consciència emocional permet conèixer el que se sent, identificar les emocions dels altres i desenvolupar vocabulari emocional.')">Fals</button>
+                </div>
+                <div class="feedback" id="tfFeedback14"></div>
+            </div>
+
+            <!-- Pregunta V/F 15 -->
+            <div class="tf-question">
+                <span class="question-number">V/F 15</span>
+                <p class="question-text">El procés d'avaluació consta de tres fases: recollir, analitzar i comunicar.</p>
+                <div class="tf-buttons">
+                    <button class="btn btn-tf btn-true" onclick="checkTrueFalse(15, false, 'El procés d\'avaluació consta de QUATRE fases: delimitar, recollir, analitzar i comunicar, no tres.')">Vertader</button>
+                    <button class="btn btn-tf btn-false" onclick="checkTrueFalse(15, false, 'El procés d\'avaluació consta de QUATRE fases: delimitar, recollir, analitzar i comunicar, no tres.')">Fals</button>
+                </div>
+                <div class="feedback" id="tfFeedback15"></div>
+            </div>
+        </div>
+
+        <!-- STUDENT INFO AND DOWNLOAD SECTION -->
+        <div class="student-info">
+            <h3>📋 Informació de l'Alumne</h3>
+            <input type="text" id="studentName" class="name-input" placeholder="Nom i cognoms de l'alumne" maxlength="100">
+
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <h4>Test</h4>
+                    <div class="stat-number" id="testSummary">0/20</div>
+                </div>
+                <div class="stat-box">
+                    <h4>Omplir Espais</h4>
+                    <div class="stat-number" id="fillSummary">0/10</div>
+                </div>
+                <div class="stat-box">
+                    <h4>Vertader/Fals</h4>
+                    <div class="stat-number" id="tfSummary">0/15</div>
+                </div>
+            </div>
+
+            <button class="btn btn-download" onclick="downloadPDF()">📄 Descarregar Resum en PDF</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        // Dark mode detection
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Tab navigation
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            tabs.forEach(tab => tab.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Test section
+        let correctAnswers = 0;
+        let totalQuestions = 20;
+        let answeredQuestions = new Set();
+
+        // Fill blanks section tracking
+        let fillBlanksCorrect = 0;
+        let totalFillBlanks = 10;
+        let answeredFillBlanks = new Set();
+
+        // True/False section tracking
+        let trueFalseCorrect = 0;
+        let totalTrueFalse = 15;
+        let answeredTrueFalse = new Set();
+
+        function checkAnswer(questionNum, correctOptions, explanation) {
+            // Check if already answered
+            const button = event.target;
+            if (button.disabled) return;
+
+            const checkboxes = document.querySelectorAll(`input[name="q${questionNum}"]`);
+            const selectedOptions = [];
+
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    selectedOptions.push(checkbox.value);
+                }
+            });
+
+            const feedback = document.getElementById(`feedback${questionNum}`);
+            const options = document.querySelectorAll(`input[name="q${questionNum}"]`).length;
+
+            // Reset option styles
+            for (let i = 0; i < options; i++) {
+                const option = checkboxes[i].parentElement;
+                option.classList.remove('correct', 'incorrect');
+            }
+
+            if (selectedOptions.length === 0) {
+                feedback.className = 'feedback error show';
+                feedback.textContent = '⚠️ Si us plau, selecciona almenys una opció.';
+                return;
+            }
+
+            const isCorrect = selectedOptions.length === correctOptions.length &&
+                             selectedOptions.every(opt => correctOptions.includes(opt));
+
+            if (isCorrect) {
+                feedback.className = 'feedback success show';
+                feedback.textContent = '✅ Correcte! ' + explanation;
+
+                // Mark correct options
+                checkboxes.forEach(checkbox => {
+                    if (correctOptions.includes(checkbox.value)) {
+                        checkbox.parentElement.classList.add('correct');
+                    }
+                });
+
+                if (!answeredQuestions.has(questionNum)) {
+                    correctAnswers++;
+                    answeredQuestions.add(questionNum);
+                }
+            } else {
+                feedback.className = 'feedback error show';
+                feedback.textContent = '❌ Incorrecte. ' + explanation;
+
+                // Mark incorrect and correct options
+                checkboxes.forEach(checkbox => {
+                    if (selectedOptions.includes(checkbox.value) && !correctOptions.includes(checkbox.value)) {
+                        checkbox.parentElement.classList.add('incorrect');
+                    } else if (correctOptions.includes(checkbox.value)) {
+                        checkbox.parentElement.classList.add('correct');
+                    }
+                });
+
+                if (answeredQuestions.has(questionNum)) {
+                    correctAnswers--;
+                    answeredQuestions.delete(questionNum);
+                }
+            }
+
+            // Disable all checkboxes and button to prevent changes
+            checkboxes.forEach(checkbox => {
+                checkbox.disabled = true;
+            });
+            button.disabled = true;
+            button.style.opacity = '0.5';
+            button.style.cursor = 'not-allowed';
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const progress = (answeredQuestions.size / totalQuestions) * 100;
+            document.getElementById('testProgress').style.width = progress + '%';
+            updateSummary();
+        }
+
+        function showFinalScore() {
+            const finalScore = document.getElementById('finalScore');
+            const percentage = (correctAnswers / totalQuestions) * 100;
+
+            let message = '';
+            let emoji = '';
+
+            if (percentage >= 90) {
+                message = 'Excel·lent!';
+                emoji = '🌟';
+            } else if (percentage >= 70) {
+                message = 'Molt bé!';
+                emoji = '👏';
+            } else if (percentage >= 50) {
+                message = 'Bé, però pots millorar!';
+                emoji = '💪';
+            } else {
+                message = 'Has de repassar més!';
+                emoji = '📚';
+            }
+
+            finalScore.innerHTML = `
+                <h2>${emoji} ${message}</h2>
+                <div class="score-number">${correctAnswers}/${totalQuestions}</div>
+                <p style="font-size: 1.3rem; margin-top: 1rem;">
+                    Has encertat el <strong>${percentage.toFixed(1)}%</strong> de les preguntes
+                </p>
+                <p style="margin-top: 1rem; color: var(--text-light);">
+                    Encerts: ${correctAnswers} | Errors: ${totalQuestions - correctAnswers}
+                </p>
+            `;
+            finalScore.classList.add('show');
+            finalScore.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Fill blanks section
+        function normalizeString(str) {
+            return str.toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
+        }
+
+        function checkFillBlanks(sentenceNum, numBlanks) {
+            // Check if already answered
+            const button = event.target;
+            if (button.disabled) return;
+
+            let allCorrect = true;
+            let startId = 0;
+            let incorrectAnswers = [];
+
+            // Calculate starting ID for this sentence
+            if (sentenceNum === 1) startId = 1;
+            else if (sentenceNum === 2) startId = 4;
+            else if (sentenceNum === 3) startId = 6;
+            else if (sentenceNum === 4) startId = 8;
+            else if (sentenceNum === 5) startId = 11;
+            else if (sentenceNum === 6) startId = 12;
+            else if (sentenceNum === 7) startId = 14;
+            else if (sentenceNum === 8) startId = 16;
+            else if (sentenceNum === 9) startId = 17;
+            else if (sentenceNum === 10) startId = 19;
+
+            for (let i = 0; i < numBlanks; i++) {
+                const input = document.getElementById(`fill${startId + i}`);
+                const userAnswer = normalizeString(input.value);
+                const correctAnswersArray = input.dataset.answer.split('|');
+                const correctAnswersNormalized = correctAnswersArray.map(ans => normalizeString(ans));
+
+                if (correctAnswersNormalized.includes(userAnswer)) {
+                    input.classList.remove('incorrect');
+                    input.classList.add('correct');
+                } else {
+                    input.classList.remove('correct');
+                    input.classList.add('incorrect');
+                    allCorrect = false;
+                    // Store the correct answer (use the first one as the primary)
+                    incorrectAnswers.push(correctAnswersArray[0]);
+                }
+
+                // Disable input to prevent changes
+                input.disabled = true;
+            }
+
+            const feedback = document.getElementById(`fillFeedback${sentenceNum}`);
+            if (allCorrect) {
+                feedback.className = 'feedback success show';
+                feedback.textContent = '✅ Perfecte! Totes les respostes són correctes.';
+
+                if (!answeredFillBlanks.has(sentenceNum)) {
+                    fillBlanksCorrect++;
+                    answeredFillBlanks.add(sentenceNum);
+                }
+            } else {
+                feedback.className = 'feedback error show';
+                let feedbackText = '❌ Algunes respostes són incorrectes.';
+
+                // Show correct answers for incorrect inputs
+                if (incorrectAnswers.length > 0) {
+                    feedbackText += '\n\n📝 Respostes correctes: ' + incorrectAnswers.join(', ');
+                }
+                feedback.textContent = feedbackText;
+                feedback.style.whiteSpace = 'pre-line'; // Allow line breaks
+
+                if (answeredFillBlanks.has(sentenceNum)) {
+                    fillBlanksCorrect--;
+                    answeredFillBlanks.delete(sentenceNum);
+                }
+            }
+
+            // Disable button to prevent re-checking
+            button.disabled = true;
+            button.style.opacity = '0.5';
+            button.style.cursor = 'not-allowed';
+
+            updateSummary();
+        }
+
+        // True/False section
+        function checkTrueFalse(questionNum, correctAnswer, explanation) {
+            const clickedButton = event.target;
+
+            // Check if this question was already answered
+            if (answeredTrueFalse.has(questionNum)) {
+                return; // Already answered, do nothing
+            }
+
+            const userAnswer = clickedButton.textContent === 'Vertader';
+            const feedback = document.getElementById(`tfFeedback${questionNum}`);
+
+            // Find both buttons for this question
+            const tfQuestion = clickedButton.closest('.tf-question');
+            const allButtons = tfQuestion.querySelectorAll('.btn-tf');
+
+            if (userAnswer === correctAnswer) {
+                feedback.className = 'feedback success show';
+                feedback.textContent = '✅ Correcte! ' + explanation;
+
+                trueFalseCorrect++;
+                answeredTrueFalse.add(questionNum);
+            } else {
+                feedback.className = 'feedback error show';
+                feedback.textContent = '❌ Incorrecte. ' + explanation;
+
+                answeredTrueFalse.add(questionNum);
+            }
+
+            // Disable both buttons to prevent changing the answer
+            allButtons.forEach(button => {
+                button.disabled = true;
+                button.style.opacity = '0.5';
+                button.style.cursor = 'not-allowed';
+            });
+
+            updateSummary();
+        }
+
+        // Update summary statistics
+        function updateSummary() {
+            document.getElementById('testSummary').textContent = `${correctAnswers}/${totalQuestions}`;
+            document.getElementById('fillSummary').textContent = `${fillBlanksCorrect}/${totalFillBlanks}`;
+            document.getElementById('tfSummary').textContent = `${trueFalseCorrect}/${totalTrueFalse}`;
+        }
+
+        // Download PDF function
+        function downloadPDF() {
+            const studentName = document.getElementById('studentName').value.trim();
+
+            if (!studentName) {
+                // Create custom alert modal
+                const modal = document.createElement('div');
+                modal.className = 'fixed';
+                modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000;';
+                modal.innerHTML = `
+                    <div style="background: var(--bg-card); padding: 2rem; border-radius: 20px; max-width: 400px; text-align: center; box-shadow: var(--shadow);">
+                        <h3 style="color: var(--error); margin-bottom: 1rem; font-size: 1.5rem;">⚠️ Atenció</h3>
+                        <p style="color: var(--text); margin-bottom: 1.5rem; font-size: 1.1rem;">Si us plau, introdueix el teu nom i cognoms abans de descarregar el PDF.</p>
+                        <button onclick="this.closest('.fixed').remove()" style="background: var(--primary); color: white; padding: 0.8rem 2rem; border: none; border-radius: 10px; font-size: 1rem; cursor: pointer; font-weight: 600;">D'acord</button>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Title
+            doc.setFontSize(20);
+            doc.setTextColor(255, 107, 157);
+            doc.text('RA 6 i 7. Repas prova escrita', 105, 20, { align: 'center' });
+
+            doc.setFontSize(14);
+            doc.setTextColor(100, 100, 100);
+            doc.text('Afectivitat i Intel·ligencia Emocional', 105, 30, { align: 'center' });
+
+            // Student name
+            doc.setFontSize(16);
+            doc.setTextColor(0, 0, 0);
+            doc.text('Alumne/a:', 20, 50);
+            doc.setFont(undefined, 'bold');
+            doc.text(studentName, 20, 58);
+            doc.setFont(undefined, 'normal');
+
+            // Date
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('ca-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+            doc.setFontSize(12);
+            doc.setTextColor(100, 100, 100);
+            doc.text('Data: ' + dateStr, 20, 66);
+
+            // Line separator
+            doc.setDrawColor(255, 107, 157);
+            doc.setLineWidth(0.5);
+            doc.line(20, 75, 190, 75);
+
+            // Results section
+            doc.setFontSize(16);
+            doc.setTextColor(255, 107, 157);
+            doc.text('Resum de Resultats', 20, 88);
+
+            // Test results
+            doc.setFontSize(14);
+            doc.setTextColor(0, 0, 0);
+            doc.text('1. Test (20 preguntes)', 25, 100);
+            doc.setFontSize(12);
+            const testErrors = totalQuestions - correctAnswers;
+            const testPercentage = ((correctAnswers / totalQuestions) * 100).toFixed(1);
+            doc.text(`   Encerts: ${correctAnswers}`, 30, 108);
+            doc.text(`   Errors: ${testErrors}`, 30, 116);
+            doc.setTextColor(255, 107, 157);
+            doc.text(`   Percentatge: ${testPercentage}%`, 30, 124);
+
+            // Fill blanks results
+            doc.setFontSize(14);
+            doc.setTextColor(0, 0, 0);
+            doc.text('2. Omplir Espais (10 frases)', 25, 140);
+            doc.setFontSize(12);
+            const fillErrors = totalFillBlanks - fillBlanksCorrect;
+            const fillPercentage = ((fillBlanksCorrect / totalFillBlanks) * 100).toFixed(1);
+            doc.text(`   Encerts: ${fillBlanksCorrect}`, 30, 148);
+            doc.text(`   Errors: ${fillErrors}`, 30, 156);
+            doc.setTextColor(255, 107, 157);
+            doc.text(`   Percentatge: ${fillPercentage}%`, 30, 164);
+
+            // True/False results
+            doc.setFontSize(14);
+            doc.setTextColor(0, 0, 0);
+            doc.text('3. Vertader/Fals (15 preguntes)', 25, 180);
+            doc.setFontSize(12);
+            const tfErrors = totalTrueFalse - trueFalseCorrect;
+            const tfPercentage = ((trueFalseCorrect / totalTrueFalse) * 100).toFixed(1);
+            doc.text(`   Encerts: ${trueFalseCorrect}`, 30, 188);
+            doc.text(`   Errors: ${tfErrors}`, 30, 196);
+            doc.setTextColor(255, 107, 157);
+            doc.text(`   Percentatge: ${tfPercentage}%`, 30, 204);
+
+            // Total summary
+            doc.setDrawColor(255, 107, 157);
+            doc.setLineWidth(0.5);
+            doc.line(20, 215, 190, 215);
+
+            doc.setFontSize(16);
+            doc.setTextColor(255, 107, 157);
+            doc.text('Resum Total', 20, 228);
+
+            const totalCorrect = correctAnswers + fillBlanksCorrect + trueFalseCorrect;
+            const totalPossible = totalQuestions + totalFillBlanks + totalTrueFalse;
+            const totalErrors = totalPossible - totalCorrect;
+            const totalPercentage = ((totalCorrect / totalPossible) * 100).toFixed(1);
+
+            doc.setFontSize(14);
+            doc.setTextColor(0, 0, 0);
+            doc.text(`Total d'encerts: ${totalCorrect}/${totalPossible}`, 25, 240);
+            doc.text(`Total d'errors: ${totalErrors}/${totalPossible}`, 25, 250);
+            doc.setTextColor(255, 107, 157);
+            doc.setFontSize(16);
+            doc.text(`Percentatge final: ${totalPercentage}%`, 25, 262);
+
+            // Footer
+            doc.setFontSize(10);
+            doc.setTextColor(150, 150, 150);
+            doc.text('Generat automaticament - RA 6 i 7. Repas prova escrita', 105, 285, { align: 'center' });
+
+            // Save PDF
+            const fileName = `Repas_${studentName.replace(/\s+/g, '_')}_${today.toISOString().split('T')[0]}.pdf`;
+            doc.save(fileName);
+
+            // Show success message
+            const modal = document.createElement('div');
+            modal.className = 'fixed';
+            modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000;';
+            modal.innerHTML = `
+                <div style="background: var(--bg-card); padding: 2rem; border-radius: 20px; max-width: 400px; text-align: center; box-shadow: var(--shadow);">
+                    <h3 style="color: var(--success); margin-bottom: 1rem; font-size: 1.5rem;">✅ PDF Descarregat!</h3>
+                    <p style="color: var(--text); margin-bottom: 1.5rem; font-size: 1.1rem;">El teu resum s'ha descarregat correctament.</p>
+                    <button onclick="this.closest('.fixed').remove()" style="background: var(--success); color: white; padding: 0.8rem 2rem; border: none; border-radius: 10px; font-size: 1rem; cursor: pointer; font-weight: 600;">Tancar</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            setTimeout(() => modal.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
